@@ -18,14 +18,11 @@ public class UIManager : MonoBehaviour
     const string VolumeKey = "volume";
     const string PrefabName = "UIRoot";
 
-    //To assemble, get the UI setup from the UI scene and drag and drop the proper elements into the fields below.
     [Header("Scene names")]
     [SerializeField] string titleSceneName = "UI-Menus";
     //I dont know what you want the first scene to be, so that's what goes here.
     [SerializeField] string firstLevelSceneName = "";
 
-    //You can(should) reuse all the elements created in the UI scene and slot them into these places. I tried to make it very organized but dm me with questions
-    //ensure that all UI elements have the proper textures and whatnot for comsistency's sake or mix them around for that chaotic vibe.
     [Header("Panels")]
     [SerializeField] GameObject titleScreen;
     [SerializeField] GameObject pauseMenu;

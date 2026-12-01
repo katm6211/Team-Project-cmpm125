@@ -139,6 +139,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6075208474925355682, guid: a7f93c13d54751445b90c0f36aaeaf26, type: 3}
+      propertyPath: firstLevelSceneName
+      value: Level1
+      objectReference: {fileID: 0}
     - target: {fileID: 7722544319277606462, guid: a7f93c13d54751445b90c0f36aaeaf26, type: 3}
       propertyPath: m_LocalPosition.x
       value: 365.83014
