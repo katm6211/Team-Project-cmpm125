@@ -5757,8 +5757,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 29.751259, z: 1}
+  m_Center: {x: 0, y: 14.375629, z: 0}
 --- !u!33 &913009913
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -5780,6 +5780,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneToLoad: ForestScene
+  fadeOutTime: 0.2
+  holdTime: 0.1
+  fadeInTime: 0.2
 --- !u!1 &990664666
 GameObject:
   m_ObjectHideFlags: 0
