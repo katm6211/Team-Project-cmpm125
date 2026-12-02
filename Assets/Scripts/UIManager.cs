@@ -20,7 +20,6 @@ public class UIManager : MonoBehaviour
 
     [Header("Scene names")]
     [SerializeField] string titleSceneName = "UI-Menus";
-    //I dont know what you want the first scene to be, so that's what goes here.
     [SerializeField] string firstLevelSceneName = "";
 
     [Header("Panels")]

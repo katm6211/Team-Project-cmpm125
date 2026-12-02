@@ -16,14 +16,14 @@ public class PortalTextureSetup : MonoBehaviour {
 		{
 			cameraA.targetTexture.Release();
 		}
-		cameraA.targetTexture = new RenderTexture(Screen.width, Screen.height, 24);
+		cameraA.targetTexture = new RenderTexture(Screen.width, Screen.height, 24, RenderTextureFormat.DefaultHDR);
 		cameraMatA.mainTexture = cameraA.targetTexture;
 
 		if (cameraB.targetTexture != null)
 		{
 			cameraB.targetTexture.Release();
 		}
-		cameraB.targetTexture = new RenderTexture(Screen.width, Screen.height, 24);
+		cameraB.targetTexture = new RenderTexture(Screen.width, Screen.height, 24, RenderTextureFormat.DefaultHDR);
 		cameraMatB.mainTexture = cameraB.targetTexture;
 	}
 	

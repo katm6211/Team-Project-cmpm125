@@ -9,7 +9,7 @@ public class SceneFade : MonoBehaviour
     [SerializeField] private float timeBeforeFade = 20f;
     [SerializeField] private float fadeDuration = 1.5f;
 
-    private IEnumerator Start()
+    public IEnumerator Start()
     {
         DontDestroyOnLoad(gameObject);
 

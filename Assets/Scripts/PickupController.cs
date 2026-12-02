@@ -2,6 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
+
+//AI USE NOTE:
+//Claude was consulted in the development of this script, particularly for the portal-bent raycasting logic.
 public class PickupController : MonoBehaviour
 {
     [Header("Components")]
