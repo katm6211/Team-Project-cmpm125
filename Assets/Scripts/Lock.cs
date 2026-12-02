@@ -9,6 +9,7 @@ public GameObject door;
         if (other.CompareTag("Key"))
         {
             Destroy(other.gameObject);
+            GetComponent<ParticleSystem>().Play();
             Destroy(door);
         }
     }
