@@ -13,7 +13,7 @@ public class UIManager : MonoBehaviour
     public static bool IsGameplayBlocked =>
         Instance != null && (Instance.loading || Instance.current != UIScreen.Gameplay);
 
-    enum UIScreen { None, Title, Gameplay, Pause, Options }
+    enum UIScreen { None, Title, Gameplay, Pause, Options, Credits }
 
     const string VolumeKey = "volume";
     const string PrefabName = "UIRoot";
@@ -27,11 +27,13 @@ public class UIManager : MonoBehaviour
     [SerializeField] GameObject pauseMenu;
     [SerializeField] GameObject optionsMenu;
     [SerializeField] GameObject hud;
+    [SerializeField] CreditsScreen creditsScreen;
 
     [Header("Title buttons")]
     [SerializeField] Button startButton;
     [SerializeField] Button continueButton;
     [SerializeField] Button titleOptionsButton;
+    [SerializeField] Button creditsButton;
 
     [Header("Pause buttons")]
     [SerializeField] Button resumeButton;
@@ -51,7 +53,7 @@ public class UIManager : MonoBehaviour
     UIScreen current = UIScreen.None;
     UIScreen optionsOpenedFrom = UIScreen.Title;
     bool loading;
-    bool levelReady; 
+    bool levelReady;
 
     float timeScaleBeforePause = 1f;
     CursorLockMode cursorLockBeforePause;
@@ -80,12 +82,15 @@ public class UIManager : MonoBehaviour
             return;
         }
         Instance = this;
-        transform.SetParent(null);  
+        transform.SetParent(null);
         DontDestroyOnLoad(gameObject);
+        if (creditsScreen == null) creditsScreen = GetComponentInChildren<CreditsScreen>(true);
 
         Wire(startButton, StartNewGame);
         Wire(continueButton, ContinueGame);
         Wire(titleOptionsButton, OpenOptions);
+        Wire(creditsButton, PlayCredits);
+        if (creditsScreen != null) creditsScreen.Finished += CloseCredits;
         Wire(resumeButton, Resume);
         Wire(pauseOptionsButton, OpenOptions);
         Wire(returnToTitleButton, ReturnToTitle);
@@ -104,6 +109,7 @@ public class UIManager : MonoBehaviour
     {
         if (Instance != this) return;
         SceneManager.sceneLoaded -= OnSceneLoaded;
+        if (creditsScreen != null) creditsScreen.Finished -= CloseCredits;
         Instance = null;
     }
 
@@ -130,13 +136,13 @@ public class UIManager : MonoBehaviour
         if (loading) return;
         SaveData data = ReadSave();
         if (data == null || !CanLoad(data.sceneName)) return;
-        StartCoroutine(LoadScene(data.sceneName)); 
+        StartCoroutine(LoadScene(data.sceneName));
     }
 
     public void LoadLevel(string sceneName)
     {
         if (loading || !CanLoad(sceneName)) return;
-        StartCoroutine(LoadScene(sceneName));   
+        StartCoroutine(LoadScene(sceneName));
     }
 
     public void SaveGame()
@@ -182,6 +188,20 @@ public class UIManager : MonoBehaviour
         if (current != UIScreen.Options) return;
         PlayerPrefs.Save();
         Show(optionsOpenedFrom);
+    }
+
+    public void PlayCredits()
+    {
+        if (loading || creditsScreen == null) return;
+        if (current != UIScreen.Title && current != UIScreen.Gameplay) return;
+        Show(UIScreen.Credits);
+    }
+
+    void CloseCredits()
+    {
+        if (current != UIScreen.Credits) return;
+        if (SceneManager.GetActiveScene().name == titleSceneName) Show(UIScreen.Title);
+        else if (CanLoad(titleSceneName)) StartCoroutine(LoadScene(titleSceneName));
     }
 
     public void ReturnToTitle()
@@ -241,6 +261,7 @@ public class UIManager : MonoBehaviour
         SetActive(pauseMenu, screen == UIScreen.Pause);
         SetActive(optionsMenu, screen == UIScreen.Options);
         SetActive(hud, screen == UIScreen.Gameplay);
+        if (creditsScreen != null) creditsScreen.gameObject.SetActive(screen == UIScreen.Credits);
 
         if (screen == UIScreen.Title && continueButton != null)
             continueButton.interactable = ReadSave() != null;
@@ -259,7 +280,6 @@ public class UIManager : MonoBehaviour
         volumeSlider.onValueChanged.AddListener(SetVolume);
     }
 
-    // For the volume slider, we have no sound now but I assume we will.
     void SetVolume(float volume)
     {
         AudioListener.volume = volume;
